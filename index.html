@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak - To My Best Friend Jawad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
+            min-height: 100vh;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1000;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .welcome-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #8b4513;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: slideUp 1s ease-out 0.5s both;
+        }
+
+        .jawad-name {
+            color: #d2691e;
+            font-weight: 700;
+            font-size: 1.3em;
+            display: block;
+            margin: 1rem 0;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+        }
+
+        .welcome-message {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            color: #d2691e;
+            max-width: 90%;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+            animation: slideUp 1s ease-out 1s both;
+        }
+
+        .continue-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(238, 90, 36, 0.3);
+            animation: slideUp 1s ease-out 1.5s both;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(238, 90, 36, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .main-heading {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            text-align: center;
+            color: #8b4513;
+            margin: 2rem 0 4rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Memory Grid */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .memory-card:hover::before {
+            left: 100%;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .memory-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .memory-card:hover .memory-image {
+            transform: scale(1.05);
+        }
+
+        .memory-blessing {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #d2691e;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            min-height: 2.5rem;
+        }
+
+        .memory-caption {
+            color: #8b4513;
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .memory-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+        }
+
+        /* Floating Eid elements */
+        .eid-decoration {
+            position: fixed;
+            font-size: 2rem;
+            color: rgba(255, 215, 0, 0.3);
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <h1 class="welcome-title">Eid mubarak to my pardesi man!</h1>
+        
+        <span class="jawad-name">--From Alishyy To Jawad--</span>
+        
+        <p class="welcome-message">
+            <span style="color: #ff6b6b; font-size: 1.2em; font-weight: 700;">🌟 BLESSING 🌟</span><br><br>
+            Jawad, we are in long distance friends and you are <strong>more than just a friend</strong> for me. 
+            No matter we are in a long distance friendship, but <strong>distance does not matter</strong>. 
+            Your friendship crosses all boundaries and reaches my heart every single day. 
+            On this beautiful Eid, I want to thank you for being my soul connection! 🌙✨
+        </p>
+        <button class="continue-btn" onclick="showMainContent()">
+            <i class="fas fa-arrow-right"></i> Continue to our beautiful gallery ❤️🥹
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Floating decorations -->
+        <div class="eid-decoration" style="top: 10%; left: 10%; animation-delay: 0s;">🌟</div>
+        <div class="eid-decoration" style="top: 20%; right: 15%; animation-delay: 2s;">✨</div>
+        <div class="eid-decoration" style="bottom: 30%; left: 5%; animation-delay: 4s;">🌙</div>
+        <div class="eid-decoration" style="bottom: 20%; right: 10%; animation-delay: 1s;">⭐</div>
+
+        <h1 class="main-heading">To My Best Friend Jawad, on this special Eid...</h1>
+        
+        <div class="memory-grid">
+            <!-- MEMORY CARD 1 - CHANGE IMAGE HERE -->
+            <div class="memory-card">
+                <img src="memory01.jpg" alt="Our beautiful memory 1" class="memory-image" 
+                     onerror="this.src='https://1drv.ms/i/c/e645c08d40ebbbf7/IQCQq0fWZbjPRrZhQlpszd-WAZezrqj7bSsedx47gfxYnvY?e=hY5I0k'">
+                <!-- ⭐ TO CUSTOMIZE: Replace "your_photo_1.jpg" with your actual image file name -->
+                <div class="memory-blessing">
+                    May this Eid bring you so much joy that your smile lights up everyone around you.
+                </div>
+                <div class="memory-caption">
+                    my favorite person, in this temporary world ✨
+                </div>
+            </div>
+
+            <!-- MEMORY CARD 2 - CHANGE IMAGE HERE -->
+            <div class="memory-card">
+                <img src="memory02.jpg" alt="Our beautiful memory 2" class="memory-image"
+                     onerror="this.src='https://1drv.ms/i/c/e645c08d40ebbbf7/IQBF35myb23yRbn2wUGDIS7-AVT1b9nbxZZw38wJAEvzN-k?e=m4UMmT'">
+                <!-- ⭐ TO CUSTOMIZE: Replace "your_photo_2.jpg" with your actual image file name -->
+                <div class="memory-blessing">
+                    You've been the best blessing of my life. May you be blessed beyond measure this Eid.
+                </div>
+                <div class="memory-caption">
+                    Some bonds don't need a name; they just need a lifetime. ♾️ 💛
+                </div>
+            </div>
+
+            <!-- MEMORY CARD 3 - CHANGE IMAGE HERE -->
+            <div class="memory-card">
+                <img src="memory03.jpg" alt="Our beautiful memory 3" class="memory-image"
+                     onerror="this.src='https://1drv.ms/i/c/e645c08d40ebbbf7/IQDBwRGUzOMXQK2LJABlga-iATeGMnfCw6aeYA0rynmmB0k?e=IgOo8Q'">
+                <!-- ⭐ TO CUSTOMIZE: Replace "your_photo_3.jpg" with your actual image file name -->
+                <div class="memory-blessing">
+                    Here's to the beautiful memories we've made and the ones still to come. Happy Eid!
+                </div>
+                <div class="memory-caption">
+                    Me and my fantasy🌟
+                </div>
+            </div>
+
+            <!-- MEMORY CARD 4 - CHANGE IMAGE HERE -->
+            <div class="memory-card">
+                <img src="memory04.jpg" alt="Our beautiful memory 4" class="memory-image"
+                     onerror="this.src='https://1drv.ms/i/c/e645c08d40ebbbf7/IQAlEjny6zD6RZt2nCW_XKk2ATiCRzf2WE7qn1028d-aLok?e=IeE4Bh'">
+                <!-- ⭐ TO CUSTOMIZE: Replace "your_photo_4.jpg" with your actual image file name -->
+                <div class="memory-blessing">
+                    May every step you take this year lead you closer to your dreams. Eid Mubarak!
+                </div>
+                <div class="memory-caption">
+                    Side by side or miles apart, you’re the first person I want to share my happiness with 🪄
+                </div>
+            </div>
+
+            <!-- MEMORY CARD 5 - BONUS - CHANGE IMAGE HERE -->
+            <div class="memory-card">
+                <img src="memory05.jpg" alt="Our beautiful memory 5" class="memory-image"
+                     onerror="this.src='https://1drv.ms/i/c/e645c08d40ebbbf7/IQCXXc8aNfmmRqFpqGFMuuXKAdeX5rdo9J_wDzsBJGpGqAs?e=hZDabJ'">
+                <!-- ⭐ TO CUSTOMIZE: Replace "your_photo_5.jpg" with your actual image file name -->
+                <div class="memory-blessing">
+                    Thank you for being my safe place. Wishing you endless peace and happiness.
+                </div>
+                <div class="memory-caption">
+                From strangers to best friends, to the ones who just 'get' each other. 💖
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showMainContent() {
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const mainContent = document.getElementById('mainContent');
+            
+            welcomeScreen.style.opacity = '0';
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+                animateCards();
+            }, 500);
+        }
+
+        function animateCards() {
+            const cards = document.querySelectorAll('.memory-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.8s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        }
+
+        // Add shimmer effect on hover
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.memory-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Smooth scrolling and mobile optimization
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
